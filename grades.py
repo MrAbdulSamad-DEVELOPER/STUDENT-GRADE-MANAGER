@@ -4,6 +4,8 @@ Add students, record their marks, and get averages,
 letter grades and class rankings.
 """
 
+import math
+
 
 def letter_grade(average):
     if average >= 90:
@@ -31,6 +33,8 @@ class GradeManager:
             raise ValueError(f"Student '{name}' not found.")
         if not isinstance(marks, (int, float)) or isinstance(marks, bool):
             raise TypeError("Marks must be a number.")
+        if not math.isfinite(marks):
+            raise ValueError("Marks must be a finite number.")
         if marks < 0 or marks > 100:
             raise ValueError("Marks must be between 0 and 100.")
         self.students[name].append(marks)
