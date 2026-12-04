@@ -23,6 +23,16 @@ class TestGradeManager(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.gm.add_marks("Sara", 150)
 
+    def test_nan_marks_fails(self):
+        with self.assertRaises(ValueError):
+            self.gm.add_marks("Sara", float("nan"))
+        self.assertEqual(self.gm.students["Sara"], [])
+
+    def test_infinity_marks_fails(self):
+        with self.assertRaises(ValueError):
+            self.gm.add_marks("Sara", float("inf"))
+        self.assertEqual(self.gm.students["Sara"], [])
+
     def test_average(self):
         self.gm.add_marks("Sara", 80)
         self.gm.add_marks("Sara", 90)
