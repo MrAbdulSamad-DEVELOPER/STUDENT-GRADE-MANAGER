@@ -24,6 +24,10 @@ class GradeManager:
         self.students = {}
 
     def add_student(self, name):
+        if not isinstance(name, str):
+            raise TypeError("Student name must be a string.")
+        if not name.strip():
+            raise ValueError("Student name must not be empty.")
         if name in self.students:
             raise ValueError(f"Student '{name}' already exists.")
         self.students[name] = []
