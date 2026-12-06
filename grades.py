@@ -8,6 +8,12 @@ import math
 
 
 def letter_grade(average):
+    if not isinstance(average, (int, float)) or isinstance(average, bool):
+        raise TypeError("Average must be a number.")
+    if not math.isfinite(average):
+        raise ValueError("Average must be a finite number.")
+    if average < 0 or average > 100:
+        raise ValueError("Average must be between 0 and 100.")
     if average >= 90:
         return "A"
     if average >= 80:
