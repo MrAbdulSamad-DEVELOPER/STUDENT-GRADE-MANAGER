@@ -67,20 +67,20 @@ class TestGradeManager(unittest.TestCase):
         self.assertEqual(ranking[0][0], "Sara")
         self.assertEqual(ranking[1][0], "Ali")
 
-        def test_letter_grade_invalid_input_fails(self):
-            with self.assertRaises(TypeError):
-                letter_grade("abc")
-            with self.assertRaises(TypeError):
-                letter_grade(None)
-            with self.assertRaises(ValueError):
-                letter_grade(float("nan"))
-            with self.assertRaises(ValueError):
-                letter_grade(float("inf"))
-            with self.assertRaises(ValueError):
-                letter_grade(150)
-            with self.assertRaises(ValueError):
-                letter_grade(-5)
-    
+    def test_letter_grade_invalid_input_fails(self):
+        with self.assertRaises(TypeError):
+            letter_grade("abc")
+        with self.assertRaises(TypeError):
+            letter_grade(None)
+        with self.assertRaises(ValueError):
+            letter_grade(float("nan"))
+        with self.assertRaises(ValueError):
+            letter_grade(float("inf"))
+        with self.assertRaises(ValueError):
+            letter_grade(150)
+        with self.assertRaises(ValueError):
+            letter_grade(-5)
+
     def test_class_average(self):
         self.gm.add_marks("Sara", 80)
         self.gm.add_marks("Ali", 60)
