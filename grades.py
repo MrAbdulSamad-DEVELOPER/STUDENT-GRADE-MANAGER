@@ -58,6 +58,10 @@ class GradeManager:
         return sum(marks) / len(marks)
 
     def grade(self, name):
+        if name not in self.students:
+            raise ValueError(f"Student '{name}' not found.")
+        if not self.students[name]:
+            return "N/A"
         return letter_grade(self.average(name))
 
     def ranking(self):
