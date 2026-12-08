@@ -54,6 +54,15 @@ class TestGradeManager(unittest.TestCase):
     def test_average_no_marks_is_zero(self):
         self.assertEqual(self.gm.average("Sara"), 0.0)
 
+    def test_grade_no_marks_is_not_applicable(self):
+        self.assertEqual(self.gm.grade("Sara"), "N/A")
+
+    def test_ranking_shows_na_for_student_without_marks(self):
+        self.gm.add_marks("Ali", 80)
+        ranking = self.gm.ranking()
+        self.assertEqual(ranking[0][0], "Ali")
+        self.assertEqual(ranking[1], ("Sara", 0.0, "N/A"))
+
     def test_letter_grade(self):
         self.gm.add_marks("Sara", 95)
         self.gm.add_marks("Ali", 65)
