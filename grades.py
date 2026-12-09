@@ -73,9 +73,9 @@ class GradeManager:
         return [(name, round(self.average(name), 2), self.grade(name)) for name in ranked]
 
     def class_average(self):
-        if not self.students:
+        totals = [self.average(name) for name in self.students if self.students[name]]
+        if not totals:
             return 0.0
-        totals = [self.average(name) for name in self.students]
         return round(sum(totals) / len(totals), 2)
 
 
