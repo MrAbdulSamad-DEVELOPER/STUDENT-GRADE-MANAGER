@@ -95,6 +95,13 @@ class TestGradeManager(unittest.TestCase):
         self.gm.add_marks("Ali", 60)
         self.assertEqual(self.gm.class_average(), 70.0)
 
+    def test_class_average_ignores_students_without_marks(self):
+        self.gm.add_marks("Sara", 100)
+        self.assertEqual(self.gm.class_average(), 100.0)
+
+    def test_class_average_no_marks_at_all_is_zero(self):
+        self.assertEqual(self.gm.class_average(), 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
