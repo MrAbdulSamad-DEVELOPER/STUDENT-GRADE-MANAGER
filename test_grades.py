@@ -14,6 +14,12 @@ class TestGradeManager(unittest.TestCase):
     def test_add_duplicate_student_fails(self):
         with self.assertRaises(ValueError):
             self.gm.add_student("Sara")
+    def test_add_student_trims_surrounding_whitespace(self):
+        self.gm.add_student("  Zara  ")
+        self.assertIn("Zara", self.gm.students)
+        with self.assertRaises(ValueError):
+            self.gm.add_student("Zara")
+
     def test_add_student_empty_name_fails(self):
         with self.assertRaises(ValueError):
             self.gm.add_student("")
