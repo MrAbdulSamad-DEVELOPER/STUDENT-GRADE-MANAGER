@@ -34,6 +34,7 @@ class GradeManager:
             raise TypeError("Student name must be a string.")
         if not name.strip():
             raise ValueError("Student name must not be empty.")
+        name = name.strip()
         if name in self.students:
             raise ValueError(f"Student '{name}' already exists.")
         self.students[name] = []
