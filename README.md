@@ -5,7 +5,7 @@ A small Python tool to manage student marks, averages, letter grades and class r
 ## Features
 
 - Add students and record marks (0–100)
-- Student names must be non-empty strings; surrounding whitespace is trimmed, so " Sara " and "Sara" are the same student
+- Student names must be non-empty strings; surrounding whitespace is trimmed, so " Sara " and "Sara" are the same student, including when recording marks or looking up averages and grades
 - Non-finite marks (NaN, infinity) are rejected
 - Average marks per student
 - Letter grades (A / B / C / D / F) — averages must be finite numbers between 0 and 100; a student with no marks yet gets 'N/A' instead of 'F'
@@ -27,4 +27,4 @@ python -m unittest test_grades.py -v
 ## Project structure
 
 - `grades.py` — the GradeManager class and a demo
-- `test_grades.py` — unit tests (18 tests)
+- `test_grades.py` — unit tests (19 tests)

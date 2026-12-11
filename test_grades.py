@@ -108,6 +108,14 @@ class TestGradeManager(unittest.TestCase):
     def test_class_average_no_marks_at_all_is_zero(self):
         self.assertEqual(self.gm.class_average(), 0.0)
 
+    def test_lookups_trim_surrounding_whitespace(self):
+        self.gm.add_marks(" Sara ", 80)
+        self.gm.add_marks("Sara", 90)
+        self.assertEqual(self.gm.average("Sara "), 85.0)
+        self.assertEqual(self.gm.grade(" Sara"), "B")
+        with self.assertRaises(ValueError):
+            self.gm.add_marks(" Zara ", 90)
+
 
 if __name__ == "__main__":
     unittest.main()

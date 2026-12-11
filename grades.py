@@ -25,6 +25,12 @@ def letter_grade(average):
     return "F"
 
 
+def _normalize_name(name):
+    if not isinstance(name, str):
+        raise TypeError("Student name must be a string.")
+    return name.strip()
+
+
 class GradeManager:
     def __init__(self):
         self.students = {}
@@ -40,6 +46,7 @@ class GradeManager:
         self.students[name] = []
 
     def add_marks(self, name, marks):
+        name = _normalize_name(name)
         if name not in self.students:
             raise ValueError(f"Student '{name}' not found.")
         if not isinstance(marks, (int, float)) or isinstance(marks, bool):
@@ -51,6 +58,7 @@ class GradeManager:
         self.students[name].append(marks)
 
     def average(self, name):
+        name = _normalize_name(name)
         if name not in self.students:
             raise ValueError(f"Student '{name}' not found.")
         marks = self.students[name]
@@ -59,6 +67,7 @@ class GradeManager:
         return sum(marks) / len(marks)
 
     def grade(self, name):
+        name = _normalize_name(name)
         if name not in self.students:
             raise ValueError(f"Student '{name}' not found.")
         if not self.students[name]:
