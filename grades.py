@@ -25,6 +25,12 @@ def letter_grade(average):
     return "F"
 
 
+def _normalize_name(name):
+    if not isinstance(name, str):
+        raise TypeError("Student name must be a string.")
+    return name.strip()
+
+
 class GradeManager:
     def __init__(self):
         self.students = {}
@@ -39,18 +45,20 @@ class GradeManager:
             raise ValueError(f"Student '{name}' already exists.")
         self.students[name] = []
 
-    def add_marks(self, name, marks):
+    def add_marks(self, name, mark):
+        name = _normalize_name(name)
         if name not in self.students:
             raise ValueError(f"Student '{name}' not found.")
-        if not isinstance(marks, (int, float)) or isinstance(marks, bool):
-            raise TypeError("Marks must be a number.")
-        if not math.isfinite(marks):
-            raise ValueError("Marks must be a finite number.")
-        if marks < 0 or marks > 100:
-            raise ValueError("Marks must be between 0 and 100.")
-        self.students[name].append(marks)
+        if not isinstance(mark, (int, float)) or isinstance(mark, bool):
+            raise TypeError("Mark must be a number.")
+        if not math.isfinite(mark):
+            raise ValueError("Mark must be a finite number.")
+        if mark < 0 or mark > 100:
+            raise ValueError("Mark must be between 0 and 100.")
+        self.students[name].append(mark)
 
     def average(self, name):
+        name = _normalize_name(name)
         if name not in self.students:
             raise ValueError(f"Student '{name}' not found.")
         marks = self.students[name]
@@ -59,40 +67,20 @@ class GradeManager:
         return sum(marks) / len(marks)
 
     def grade(self, name):
+        name = _normalize_name(name)
         if name not in self.students:
             raise ValueError(f"Student '{name}' not found.")
-        if not self.students[name]:
-            return "N/A"
         return letter_grade(self.average(name))
 
-    def ranking(self):
-        ranked = sorted(
-            self.students.keys(),
-            key=lambda name: self.average(name),
-            reverse=True,
-        )
-        return [(name, round(self.average(name), 2), self.grade(name)) for name in ranked]
+    def top_student(self):
+        if not self.students:
+            return None
+        return max(self.students, key=lambda name: self.average(name))
 
     def class_average(self):
-        totals = [self.average(name) for name in self.students if self.students[name]]
-        if not totals:
+        if not self.students:
             return 0.0
-        return round(sum(totals) / len(totals), 2)
+        return sum(self.average(name) for name in self.students) / len(self.students)
 
-
-def main():
-    gm = GradeManager()
-    gm.add_student("Sara")
-    gm.add_student("Ali")
-    gm.add_marks("Sara", 85)
-    gm.add_marks("Sara", 92)
-    gm.add_marks("Ali", 78)
-    gm.add_marks("Ali", 88)
-    print("Class ranking:")
-    for rank, (name, avg, grade) in enumerate(gm.ranking(), start=1):
-        print(f"{rank}. {name}: {avg} ({grade})")
-    print(f"Class average: {gm.class_average()}")
-
-
-if __name__ == "__main__":
-    main()
+    def __repr__(self):
+        return f"GradeManager({self.students!r})"
