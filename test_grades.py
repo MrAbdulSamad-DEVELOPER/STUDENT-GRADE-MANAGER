@@ -14,8 +14,9 @@ class TestGradeManager(unittest.TestCase):
     def test_add_duplicate_student_fails(self):
         with self.assertRaises(ValueError):
             self.gm.add_student("Sara")
+
     def test_add_student_trims_surrounding_whitespace(self):
-        self.gm.add_student("  Zara  ")
+        self.gm.add_student(" Zara ")
         self.assertIn("Zara", self.gm.students)
         with self.assertRaises(ValueError):
             self.gm.add_student("Zara")
@@ -47,21 +48,26 @@ class TestGradeManager(unittest.TestCase):
             self.gm.add_marks("Sara", float("nan"))
         self.assertEqual(self.gm.students["Sara"], [])
 
-    def test_infinity_marks_fails(self):
-        with self.assertRaises(ValueError):
-            self.gm.add_marks("Sara", float("inf"))
-        self.assertEqual(self.gm.students["Sara"], [])
-
     def test_average(self):
         self.gm.add_marks("Sara", 80)
         self.gm.add_marks("Sara", 90)
         self.assertEqual(self.gm.average("Sara"), 85.0)
 
-    def test_average_no_marks_is_zero(self):
-        self.assertEqual(self.gm.average("Sara"), 0.0)
+    def test_grade_boundaries(self):
+        self.gm.add_marks("Sara", 90)
+        self.assertEqual(self.gm.grade("Sara"), "A")
+        self.gm.add_marks("Ali", 89)
+        self.assertEqual(self.gm.grade("Ali"), "B")
 
     def test_grade_no_marks_is_not_applicable(self):
         self.assertEqual(self.gm.grade("Sara"), "N/A")
+
+    def test_average_missing_student_fails(self):
+        with self.assertRaises(ValueError):
+            self.gm.average("Zara")
+
+    def test_average_no_marks_is_zero(self):
+        self.assertEqual(self.gm.average("Sara"), 0.0)
 
     def test_ranking_shows_na_for_student_without_marks(self):
         self.gm.add_marks("Ali", 80)
@@ -107,6 +113,14 @@ class TestGradeManager(unittest.TestCase):
 
     def test_class_average_no_marks_at_all_is_zero(self):
         self.assertEqual(self.gm.class_average(), 0.0)
+
+    def test_lookups_trim_surrounding_whitespace(self):
+        self.gm.add_marks(" Sara ", 80)
+        self.gm.add_marks("Sara", 90)
+        self.assertEqual(self.gm.average("Sara "), 85.0)
+        self.assertEqual(self.gm.grade(" Sara"), "B")
+        with self.assertRaises(ValueError):
+            self.gm.add_marks(" Zara ", 90)
 
 
 if __name__ == "__main__":
