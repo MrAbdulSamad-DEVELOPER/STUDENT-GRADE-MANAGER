@@ -8,7 +8,7 @@ A small Python tool to manage student marks, averages, letter grades and class r
 - Student names must be non-empty strings; surrounding whitespace is trimmed, so " Sara " and "Sara" are the same student, including when recording marks or looking up averages and grades
 - Non-finite marks (NaN, infinity) are rejected
 - Average marks per student
-- Letter grades (A / B / C / D / F) – averages must be finite numbers between 0 and 100; a student with no marks yet gets 'N/A' instead of 'F'
+- Letter grades (A / B / C / D / F) — averages must be finite numbers between 0 and 100; a student with no marks yet gets 'N/A' instead of 'F'
 - Class ranking (highest average first)
 - Class average (students with no marks yet are excluded)
 
