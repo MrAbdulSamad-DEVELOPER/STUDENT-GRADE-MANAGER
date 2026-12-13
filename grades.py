@@ -77,8 +77,7 @@ class GradeManager:
     def ranking(self):
         ranked = sorted(
             self.students.keys(),
-            key=lambda name: self.average(name),
-            reverse=True,
+            key=lambda name: (-self.average(name), name.casefold(), name),
         )
         return [(name, round(self.average(name), 2), self.grade(name)) for name in ranked]
 
