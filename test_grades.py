@@ -108,6 +108,15 @@ class TestGradeManager(unittest.TestCase):
     def test_class_average_no_marks_at_all_is_zero(self):
         self.assertEqual(self.gm.class_average(), 0.0)
 
+    def test_ranking_ties_are_ordered_alphabetically(self):
+        self.gm.add_student("Zara")
+        for name in ("Zara", "Sara", "Ali"):
+            self.gm.add_marks(name, 80)
+        self.assertEqual(
+            [name for name, avg, grade in self.gm.ranking()],
+            ["Ali", "Sara", "Zara"],
+        )
+
     def test_lookups_trim_surrounding_whitespace(self):
         self.gm.add_marks(" Sara ", 80)
         self.gm.add_marks("Sara", 90)
