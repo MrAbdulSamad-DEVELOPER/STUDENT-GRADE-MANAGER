@@ -126,5 +126,19 @@ class TestGradeManager(unittest.TestCase):
             self.gm.add_marks(" Zara ", 90)
 
 
+    def test_add_student_duplicate_with_different_case_fails(self):
+        with self.assertRaises(ValueError):
+            self.gm.add_student("sara")
+        with self.assertRaises(ValueError):
+            self.gm.add_student(" ALI ")
+        self.assertEqual(sorted(self.gm.students), ["Ali", "Sara"])
+
+    def test_lookups_ignore_name_case(self):
+        self.gm.add_marks("sara", 80)
+        self.gm.add_marks("SARA", 90)
+        self.assertEqual(self.gm.average("SaRa"), 85.0)
+        self.assertEqual(self.gm.grade("sara"), "B")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -41,14 +41,23 @@ class GradeManager:
         if not name.strip():
             raise ValueError("Student name must not be empty.")
         name = name.strip()
-        if name in self.students:
+        if self._find_name(name) is not None:
             raise ValueError(f"Student '{name}' already exists.")
         self.students[name] = []
 
+    def _find_name(self, name):
+        folded = name.casefold()
+        for existing in self.students:
+            if existing.casefold() == folded:
+                return existing
+        return None
+
     def add_marks(self, name, marks):
         name = _normalize_name(name)
-        if name not in self.students:
+        found = self._find_name(name)
+        if found is None:
             raise ValueError(f"Student '{name}' not found.")
+        name = found
         if not isinstance(marks, (int, float)) or isinstance(marks, bool):
             raise TypeError("Marks must be a number.")
         if not math.isfinite(marks):
@@ -59,8 +68,10 @@ class GradeManager:
 
     def average(self, name):
         name = _normalize_name(name)
-        if name not in self.students:
+        found = self._find_name(name)
+        if found is None:
             raise ValueError(f"Student '{name}' not found.")
+        name = found
         marks = self.students[name]
         if not marks:
             return 0.0
@@ -68,8 +79,10 @@ class GradeManager:
 
     def grade(self, name):
         name = _normalize_name(name)
-        if name not in self.students:
+        found = self._find_name(name)
+        if found is None:
             raise ValueError(f"Student '{name}' not found.")
+        name = found
         if not self.students[name]:
             return "N/A"
         return letter_grade(self.average(name))
