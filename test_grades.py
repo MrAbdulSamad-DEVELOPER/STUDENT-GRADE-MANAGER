@@ -139,6 +139,20 @@ class TestGradeManager(unittest.TestCase):
         self.assertEqual(self.gm.average("SaRa"), 85.0)
         self.assertEqual(self.gm.grade("sara"), "B")
 
+    def test_names_collapse_repeated_whitespace(self):
+        self.gm.add_student("Zara  Khan")
+        self.assertIn("Zara Khan", self.gm.students)
+        with self.assertRaises(ValueError):
+            self.gm.add_student("Zara Khan")
+        self.assertEqual(sorted(self.gm.students), ["Ali", "Sara", "Zara Khan"])
+
+    def test_lookups_collapse_repeated_whitespace(self):
+        self.gm.add_student("Zara Khan")
+        self.gm.add_marks("Zara   Khan", 80)
+        self.gm.add_marks("Zara\tKhan", 90)
+        self.assertEqual(self.gm.average("Zara  Khan"), 85.0)
+        self.assertEqual(self.gm.grade(" Zara\t Khan "), "B")
+
 
 if __name__ == "__main__":
     unittest.main()
