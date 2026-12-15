@@ -28,7 +28,9 @@ def letter_grade(average):
 def _normalize_name(name):
     if not isinstance(name, str):
         raise TypeError("Student name must be a string.")
-    return name.strip()
+    # Collapse runs of whitespace (extra spaces, tabs) to single spaces,
+    # so "Sara  Khan" and "Sara Khan" are the same student.
+    return " ".join(name.split())
 
 
 class GradeManager:
@@ -36,11 +38,9 @@ class GradeManager:
         self.students = {}
 
     def add_student(self, name):
-        if not isinstance(name, str):
-            raise TypeError("Student name must be a string.")
-        if not name.strip():
+        name = _normalize_name(name)
+        if not name:
             raise ValueError("Student name must not be empty.")
-        name = name.strip()
         if self._find_name(name) is not None:
             raise ValueError(f"Student '{name}' already exists.")
         self.students[name] = []
