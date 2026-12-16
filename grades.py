@@ -90,7 +90,12 @@ class GradeManager:
     def ranking(self):
         ranked = sorted(
             self.students.keys(),
-            key=lambda name: (-self.average(name), name.casefold(), name),
+            key=lambda name: (
+                0 if self.students[name] else 1,
+                -self.average(name),
+                name.casefold(),
+                name,
+            ),
         )
         return [(name, round(self.average(name), 2), self.grade(name)) for name in ranked]
 
