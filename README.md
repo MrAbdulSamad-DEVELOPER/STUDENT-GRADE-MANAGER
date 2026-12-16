@@ -9,7 +9,7 @@ A small Python tool to manage student marks, averages, letter grades and class r
 - Non-finite marks (NaN, infinity) are rejected
 - Average marks per student
 - Letter grades (A / B / C / D / F) — averages must be finite numbers between 0 and 100; a student with no marks yet gets 'N/A' instead of 'F'
-- Class ranking (highest average first; ties are ordered alphabetically by name, so the ranking does not depend on the order students were added)
+- Class ranking (highest average first; ties are ordered alphabetically by name, so the ranking does not depend on the order students were added; students with no marks yet rank after everyone with marks, including a student who scored 0)
 - Class average (students with no marks yet are excluded)
 
 ## Run it
@@ -27,4 +27,4 @@ python -m unittest test_grades.py -v
 ## Project structure
 
 - `grades.py` — the GradeManager class and a demo
-- `test_grades.py` — unit tests (24 tests)
+- `test_grades.py` — unit tests (26 tests)
