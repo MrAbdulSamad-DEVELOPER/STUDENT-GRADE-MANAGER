@@ -153,6 +153,24 @@ class TestGradeManager(unittest.TestCase):
         self.assertEqual(self.gm.average("Zara  Khan"), 85.0)
         self.assertEqual(self.gm.grade(" Zara\t Khan "), "B")
 
+    def test_ranking_puts_students_without_marks_last(self):
+        self.gm.add_student("Aaron")
+        self.gm.add_marks("Sara", 0)
+        self.gm.add_marks("Ali", 50)
+        self.assertEqual(
+            [name for name, avg, grade in self.gm.ranking()],
+            ["Ali", "Sara", "Aaron"],
+        )
+
+    def test_ranking_orders_students_without_marks_alphabetically(self):
+        self.gm.add_student("Zara")
+        self.gm.add_student("Aaron")
+        self.gm.add_marks("Ali", 10)
+        self.assertEqual(
+            [name for name, avg, grade in self.gm.ranking()],
+            ["Ali", "Aaron", "Sara", "Zara"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
