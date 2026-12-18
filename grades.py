@@ -45,6 +45,13 @@ class GradeManager:
             raise ValueError(f"Student '{name}' already exists.")
         self.students[name] = []
 
+    def remove_student(self, name):
+        name = _normalize_name(name)
+        found = self._find_name(name)
+        if found is None:
+            raise ValueError(f"Student '{name}' not found.")
+        del self.students[found]
+
     def _find_name(self, name):
         folded = name.casefold()
         for existing in self.students:
