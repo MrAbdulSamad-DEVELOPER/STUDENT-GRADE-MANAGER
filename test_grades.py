@@ -171,6 +171,21 @@ class TestGradeManager(unittest.TestCase):
             ["Ali", "Aaron", "Sara", "Zara"],
         )
 
+    def test_remove_student_removes_them_and_their_marks(self):
+        self.gm.add_marks("Sara", 90)
+        self.gm.remove_student("Sara")
+        self.assertNotIn("Sara", self.gm.students)
+        self.assertEqual([name for name, avg, grade in self.gm.ranking()], ["Ali"])
+        with self.assertRaises(ValueError):
+            self.gm.average("Sara")
+
+    def test_remove_student_ignores_case_and_whitespace(self):
+        self.gm.remove_student("  sara ")
+        self.assertEqual(sorted(self.gm.students), ["Ali"])
+        with self.assertRaises(ValueError):
+            self.gm.remove_student("Zara")
+        self.assertEqual(sorted(self.gm.students), ["Ali"])
+
 
 if __name__ == "__main__":
     unittest.main()
