@@ -52,6 +52,23 @@ class GradeManager:
             raise ValueError(f"Student '{name}' not found.")
         del self.students[found]
 
+    def rename_student(self, old_name, new_name):
+        old_name = _normalize_name(old_name)
+        new_name = _normalize_name(new_name)
+        if not new_name:
+            raise ValueError("Student name must not be empty.")
+        found = self._find_name(old_name)
+        if found is None:
+            raise ValueError(f"Student '{old_name}' not found.")
+        existing = self._find_name(new_name)
+        if existing is not None and existing != found:
+            raise ValueError(f"Student '{new_name}' already exists.")
+        # Rebuild so the renamed student keeps their place and marks.
+        self.students = {
+            (new_name if name == found else name): marks
+            for name, marks in self.students.items()
+        }
+
     def _find_name(self, name):
         folded = name.casefold()
         for existing in self.students:
