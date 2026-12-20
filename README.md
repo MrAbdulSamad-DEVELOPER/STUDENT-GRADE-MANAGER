@@ -12,6 +12,7 @@ A small Python tool to manage student marks, averages, letter grades and class r
 - Class ranking (highest average first; ties are ordered alphabetically by name, so the ranking does not depend on the order students were added; students with no marks yet rank after everyone with marks, including a student who scored 0)
 - Class average (students with no marks yet are excluded)
 - Remove a student (and their marks) with `remove_student` — the name is matched the same way as everywhere else, ignoring case and extra whitespace; removing an unknown student raises an error
+- Rename a student with `rename_student` — marks and place in the list are kept, names are matched ignoring case and extra whitespace, and renaming to an existing or empty name is rejected
 
 ## Run it
 
@@ -28,4 +29,4 @@ python -m unittest test_grades.py -v
 ## Project structure
 
 - `grades.py` — the GradeManager class and a demo
-- `test_grades.py` — unit tests (28 tests)
+- `test_grades.py` — unit tests (30 tests)
