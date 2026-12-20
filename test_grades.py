@@ -186,6 +186,23 @@ class TestGradeManager(unittest.TestCase):
             self.gm.remove_student("Zara")
         self.assertEqual(sorted(self.gm.students), ["Ali"])
 
+    def test_rename_student_keeps_marks_and_place(self):
+        self.gm.add_marks("Sara", 90)
+        self.gm.rename_student("  sara ", "Sara  Khan")
+        self.assertEqual(list(self.gm.students), ["Sara Khan", "Ali"])
+        self.assertEqual(self.gm.average("sara khan"), 90.0)
+        with self.assertRaises(ValueError):
+            self.gm.average("Sara")
+
+    def test_rename_student_rejects_unknown_duplicate_and_empty_names(self):
+        with self.assertRaises(ValueError):
+            self.gm.rename_student("Zara", "Zara Khan")
+        with self.assertRaises(ValueError):
+            self.gm.rename_student("Sara", " ali ")
+        with self.assertRaises(ValueError):
+            self.gm.rename_student("Sara", "   ")
+        self.assertEqual(sorted(self.gm.students), ["Ali", "Sara"])
+
 
 if __name__ == "__main__":
     unittest.main()
