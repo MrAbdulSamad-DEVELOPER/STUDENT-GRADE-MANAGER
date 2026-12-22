@@ -129,6 +129,12 @@ class GradeManager:
             return 0.0
         return round(sum(totals) / len(totals), 2)
 
+    def grade_distribution(self):
+        distribution = {"A": 0, "B": 0, "C": 0, "D": 0, "F": 0, "N/A": 0}
+        for name in self.students:
+            distribution[self.grade(name)] += 1
+        return distribution
+
 
 def main():
     gm = GradeManager()
