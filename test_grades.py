@@ -221,6 +221,17 @@ class TestGradeManager(unittest.TestCase):
             {"A": 0, "B": 0, "C": 0, "D": 0, "F": 0, "N/A": 0},
         )
 
+    def test_top_student_returns_highest_average(self):
+        self.gm.add_marks("Sara", 95)
+        self.gm.add_marks("Ali", 85)
+        self.gm.add_student("Zara")
+        self.gm.add_marks("Zara", 95)
+        self.assertEqual(self.gm.top_student(), ("Sara", 95.0, "A"))
+
+    def test_top_student_is_none_without_any_marks(self):
+        self.assertIsNone(self.gm.top_student())
+        self.assertIsNone(GradeManager().top_student())
+
 
 if __name__ == "__main__":
     unittest.main()
