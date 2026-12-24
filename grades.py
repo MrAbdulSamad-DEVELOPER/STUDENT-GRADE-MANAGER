@@ -135,6 +135,12 @@ class GradeManager:
             distribution[self.grade(name)] += 1
         return distribution
 
+    def top_student(self):
+        ranked = [row for row in self.ranking() if self.students[row[0]]]
+        if not ranked:
+            return None
+        return ranked[0]
+
 
 def main():
     gm = GradeManager()
