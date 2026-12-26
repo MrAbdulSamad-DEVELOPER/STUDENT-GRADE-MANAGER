@@ -158,6 +158,11 @@ class GradeManager:
         return (name, round(self.average(name), 2), self.grade(name))
 
 
+
+    def student_count(self):
+        return len(self.students)
+
+
 def main():
     gm = GradeManager()
     gm.add_student("Sara")
