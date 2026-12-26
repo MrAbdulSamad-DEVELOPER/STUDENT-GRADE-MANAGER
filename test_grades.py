@@ -247,5 +247,17 @@ class TestGradeManager(unittest.TestCase):
         self.assertEqual(self.gm.lowest_student(), ("Ali", 70.0, "C"))
 
 
+
+    def test_student_count_counts_students(self):
+        self.assertEqual(self.gm.student_count(), 2)
+        self.gm.add_student("Zara")
+        self.assertEqual(self.gm.student_count(), 3)
+
+    def test_student_count_empty_and_after_removal(self):
+        self.assertEqual(GradeManager().student_count(), 0)
+        self.gm.remove_student("Ali")
+        self.assertEqual(self.gm.student_count(), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
