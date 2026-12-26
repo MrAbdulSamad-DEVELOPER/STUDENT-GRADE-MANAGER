@@ -232,6 +232,20 @@ class TestGradeManager(unittest.TestCase):
         self.assertIsNone(self.gm.top_student())
         self.assertIsNone(GradeManager().top_student())
 
+    def test_lowest_student_returns_lowest_average(self):
+        self.gm.add_marks("Sara", 95)
+        self.gm.add_marks("Ali", 85)
+        self.gm.add_student("Zara")
+        self.gm.add_student("Omar")
+        self.assertEqual(self.gm.lowest_student(), ("Ali", 85.0, "B"))
+
+    def test_lowest_student_ties_alphabetically_and_none_without_marks(self):
+        self.assertIsNone(self.gm.lowest_student())
+        self.assertIsNone(GradeManager().lowest_student())
+        self.gm.add_marks("Sara", 70)
+        self.gm.add_marks("Ali", 70)
+        self.assertEqual(self.gm.lowest_student(), ("Ali", 70.0, "C"))
+
 
 if __name__ == "__main__":
     unittest.main()
