@@ -259,5 +259,18 @@ class TestGradeManager(unittest.TestCase):
         self.assertEqual(self.gm.student_count(), 1)
 
 
+
+    def test_passing_students_lists_passing_only(self):
+        self.gm.add_marks("Sara", 90)
+        self.gm.add_marks("Ali", 50)
+        self.gm.add_student("Zara")
+        self.assertEqual(self.gm.passing_students(), ["Sara"])
+
+    def test_passing_students_boundary_is_sixty(self):
+        self.gm.add_marks("Sara", 60)
+        self.gm.add_marks("Ali", 59)
+        self.assertEqual(self.gm.passing_students(), ["Sara"])
+
+
 if __name__ == "__main__":
     unittest.main()
