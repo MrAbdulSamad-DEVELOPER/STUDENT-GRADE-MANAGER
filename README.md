@@ -16,6 +16,7 @@ A small Python tool to manage student marks, averages, letter grades and class r
 - Top student with `top_student` — returns the name, average and letter grade of the highest-ranked student who has marks (ties ordered alphabetically, like the ranking), or `None` when nobody has marks yet
 - Lowest student with `lowest_student` — returns the name, average and letter grade of the lowest-ranked student who has marks (ties ordered alphabetically), or `None` when nobody has marks yet
 - Rename a student with `rename_student` — marks and place in the list are kept, names are matched ignoring case and extra whitespace, and renaming to an existing or empty name is rejected
+- Count students with `student_count` — returns how many students are currently in the manager
 
 ## Run it
 
@@ -32,4 +33,4 @@ python -m unittest test_grades.py -v
 ## Project structure
 
 - `grades.py` — the GradeManager class and a demo
-- `test_grades.py` — unit tests (36 tests)
+- `test_grades.py` — unit tests (38 tests)
