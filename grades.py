@@ -141,6 +141,22 @@ class GradeManager:
             return None
         return ranked[0]
 
+    def lowest_student(self):
+        """Return (name, average, grade) of the lowest average with marks.
+
+        Ties are ordered alphabetically by name, like the ranking, and
+        students with no marks yet are ignored. Returns None when
+        nobody has marks yet.
+        """
+        candidates = [name for name in self.students if self.students[name]]
+        if not candidates:
+            return None
+        name = min(
+            candidates,
+            key=lambda n: (self.average(n), n.casefold(), n),
+        )
+        return (name, round(self.average(name), 2), self.grade(name))
+
 
 def main():
     gm = GradeManager()
