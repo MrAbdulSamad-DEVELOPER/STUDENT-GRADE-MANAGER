@@ -168,6 +168,11 @@ class GradeManager:
         return [name for name in self.students if self.students[name] and self.average(name) >= 60]
 
 
+
+    def failing_students(self):
+        return [name for name in self.students if self.students[name] and self.average(name) < 60]
+
+
 def main():
     gm = GradeManager()
     gm.add_student("Sara")
