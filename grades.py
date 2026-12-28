@@ -172,6 +172,15 @@ class GradeManager:
     def failing_students(self):
         return [name for name in self.students if self.students[name] and self.average(name) < 60]
 
+    def students_without_marks(self):
+        """Return names of students who have no marks recorded yet.
+
+        Useful for following up on missing work before averages and
+        rankings are final. Names keep the order students were
+        added in, matching passing_students() and failing_students().
+        """
+        return [name for name in self.students if not self.students[name]]
+
 
 def main():
     gm = GradeManager()
