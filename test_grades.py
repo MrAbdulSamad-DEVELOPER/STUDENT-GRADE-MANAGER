@@ -284,6 +284,17 @@ class TestGradeManager(unittest.TestCase):
         self.gm.add_marks("Ali", 59)
         self.assertEqual(self.gm.failing_students(), ["Ali"])
 
+    def test_students_without_marks_lists_only_unmarked(self):
+        self.gm.add_marks("Sara", 90)
+        self.gm.add_student("Zara")
+        self.assertEqual(self.gm.students_without_marks(), ["Ali", "Zara"])
+
+    def test_students_without_marks_empty_when_all_marked_or_no_students(self):
+        self.assertEqual(GradeManager().students_without_marks(), [])
+        self.gm.add_marks("Sara", 90)
+        self.gm.add_marks("Ali", 50)
+        self.assertEqual(self.gm.students_without_marks(), [])
+
 
 if __name__ == "__main__":
     unittest.main()
