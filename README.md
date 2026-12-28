@@ -19,6 +19,7 @@ A small Python tool to manage student marks, averages, letter grades and class r
 - Count students with `student_count` — returns how many students are currently in the manager
 - Passing students with `passing_students` — names of students whose average is at least 60 (a D or better); students with no marks yet are excluded
 - Failing students with `failing_students` — names of students whose average is below 60; students with no marks yet are excluded
+- Students without marks with `students_without_marks` — names of students who have no marks recorded yet, for following up on missing work
 
 ## Run it
 
@@ -35,4 +36,4 @@ python -m unittest test_grades.py -v
 ## Project structure
 
 - `grades.py` — the GradeManager class and a demo
-- `test_grades.py` — unit tests (42 tests)
+- `test_grades.py` — unit tests (44 tests)
