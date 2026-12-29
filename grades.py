@@ -181,6 +181,24 @@ class GradeManager:
         """
         return [name for name in self.students if not self.students[name]]
 
+    def median_average(self):
+        """Return the median student average, or None with no marks.
+
+        The median is the middle average once students who have marks
+        are sorted by average, so one very high or very low student
+        does not skew it the way they skew class_average(). Students
+        with no marks yet are excluded.
+        """
+        averages = sorted(
+            self.average(name) for name in self.students if self.students[name]
+        )
+        if not averages:
+            return None
+        middle = len(averages) // 2
+        if len(averages) % 2:
+            return round(averages[middle], 2)
+        return round((averages[middle - 1] + averages[middle]) / 2, 2)
+
 
 def main():
     gm = GradeManager()

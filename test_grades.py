@@ -295,6 +295,21 @@ class TestGradeManager(unittest.TestCase):
         self.gm.add_marks("Ali", 50)
         self.assertEqual(self.gm.students_without_marks(), [])
 
+    def test_median_average_odd_count_ignores_unmarked(self):
+        self.gm.add_marks("Sara", 90)
+        self.gm.add_marks("Ali", 50)
+        self.gm.add_student("Zara")
+        self.gm.add_marks("Zara", 70)
+        self.gm.add_student("Noor")
+        self.assertEqual(self.gm.median_average(), 70.0)
+
+    def test_median_average_even_count_and_none_without_marks(self):
+        self.assertIsNone(self.gm.median_average())
+        self.assertIsNone(GradeManager().median_average())
+        self.gm.add_marks("Sara", 90)
+        self.gm.add_marks("Ali", 50)
+        self.assertEqual(self.gm.median_average(), 70.0)
+
 
 if __name__ == "__main__":
     unittest.main()
