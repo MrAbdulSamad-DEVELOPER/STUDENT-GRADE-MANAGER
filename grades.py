@@ -199,24 +199,24 @@ class GradeManager:
             return round(averages[middle], 2)
         return round((averages[middle - 1] + averages[middle]) / 2, 2)
 
-            def students_above(self, threshold):
-            """Return names averaging at least ``threshold``.
-    
-            Useful for honour-roll or scholarship shortlists at any cut-off,
-            not just the fixed passing mark. Students with no marks yet are
-            excluded even at a threshold of 0, and names keep the order
-            students were added in.
-            """
-            if not isinstance(threshold, (int, float)) or isinstance(threshold, bool):
-                raise TypeError("Threshold must be a number.")
-            if not math.isfinite(threshold):
-                raise ValueError("Threshold must be a finite number.")
-            if threshold < 0 or threshold > 100:
-                raise ValueError("Threshold must be between 0 and 100.")
-            return [
-                name
-                for name in self.students
-                if self.students[name] and self.average(name) >= threshold
+        def students_above(self, threshold):
+        """Return names averaging at least ``threshold``.
+
+        Useful for honour-roll or scholarship shortlists at any cut-off,
+        not just the fixed passing mark. Students with no marks yet are
+        excluded even at a threshold of 0, and names keep the order
+        students were added in.
+        """
+        if not isinstance(threshold, (int, float)) or isinstance(threshold, bool):
+            raise TypeError("Threshold must be a number.")
+        if not math.isfinite(threshold):
+            raise ValueError("Threshold must be a finite number.")
+        if threshold < 0 or threshold > 100:
+            raise ValueError("Threshold must be between 0 and 100.")
+        return [
+            name
+            for name in self.students
+            if self.students[name] and self.average(name) >= threshold
             ]
 
 
