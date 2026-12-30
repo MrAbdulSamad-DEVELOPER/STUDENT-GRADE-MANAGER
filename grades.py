@@ -199,7 +199,7 @@ class GradeManager:
             return round(averages[middle], 2)
         return round((averages[middle - 1] + averages[middle]) / 2, 2)
 
-        def students_above(self, threshold):
+    def students_above(self, threshold):
         """Return names averaging at least ``threshold``.
 
         Useful for honour-roll or scholarship shortlists at any cut-off,
@@ -217,7 +217,7 @@ class GradeManager:
             name
             for name in self.students
             if self.students[name] and self.average(name) >= threshold
-            ]
+        ]
 
 
 def main():
