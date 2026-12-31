@@ -329,5 +329,24 @@ class TestGradeManager(unittest.TestCase):
             self.gm.students_above(101)
 
 
+    def test_students_below_lists_under_threshold(self):
+        self.gm.add_marks("Sara", 90)
+        self.gm.add_marks("Ali", 70)
+        self.gm.add_student("Zara")
+        self.assertEqual(self.gm.students_below(90), ["Ali"])
+        self.assertEqual(self.gm.students_below(70), [])
+        self.assertEqual(self.gm.students_below(100), ["Sara", "Ali"])
+
+    def test_students_below_rejects_bad_threshold(self):
+        with self.assertRaises(TypeError):
+            self.gm.students_below("70")
+        with self.assertRaises(TypeError):
+            self.gm.students_below(True)
+        with self.assertRaises(ValueError):
+            self.gm.students_below(float("nan"))
+        with self.assertRaises(ValueError):
+            self.gm.students_below(-1)
+
+
 if __name__ == "__main__":
     unittest.main()
