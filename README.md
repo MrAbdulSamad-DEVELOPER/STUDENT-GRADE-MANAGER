@@ -23,6 +23,7 @@ A small Python tool to manage student marks, averages, letter grades and class r
 - Median average with `median_average` — the middle student average (students with no marks yet excluded, `None` when nobody has marks), so one very high or low student does not skew it like the class average
 - Students above a cut-off with `students_above(threshold)` — names of students with marks averaging at least the threshold (for honour-roll or scholarship shortlists); students with no marks yet are excluded and the threshold must be a finite number between 0 and 100
 - Students below a cut-off with `students_below(threshold)` — names of students with marks averaging below the threshold (for extra-help or intervention shortlists); students with no marks yet are excluded and the threshold must be a finite number between 0 and 100
+- Students in an average range with `students_between(low, high)` — names of students with marks averaging between low and high inclusive (for borderline shortlists); students with no marks yet are excluded and both bounds must be finite numbers between 0 and 100 with low not above high
 
 ## Run it
 
@@ -39,4 +40,4 @@ python -m unittest test_grades.py -v
 ## Project structure
 
 - `grades.py` — the GradeManager class and a demo
-- `test_grades.py` — unit tests (50 tests)
+- `test_grades.py` — unit tests (52 tests)
