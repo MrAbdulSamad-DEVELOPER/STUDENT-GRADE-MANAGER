@@ -347,6 +347,26 @@ class TestGradeManager(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.gm.students_below(-1)
 
+    def test_students_between_inclusive_bounds_and_excludes_unmarked(self):
+        self.gm.add_marks("Sara", 90)
+        self.gm.add_marks("Ali", 70)
+        self.gm.add_student("Zara")
+        self.assertEqual(self.gm.students_between(70, 90), ["Sara", "Ali"])
+        self.assertEqual(self.gm.students_between(71, 89), [])
+        self.assertEqual(self.gm.students_between(90, 90), ["Sara"])
+
+    def test_students_between_rejects_bad_bounds(self):
+        with self.assertRaises(TypeError):
+            self.gm.students_between("70", 90)
+        with self.assertRaises(TypeError):
+            self.gm.students_between(70, True)
+        with self.assertRaises(ValueError):
+            self.gm.students_between(float("nan"), 90)
+        with self.assertRaises(ValueError):
+            self.gm.students_between(90, 70)
+        with self.assertRaises(ValueError):
+            self.gm.students_between(-1, 50)
+
 
 if __name__ == "__main__":
     unittest.main()
