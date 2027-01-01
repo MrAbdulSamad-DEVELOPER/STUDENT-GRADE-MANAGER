@@ -239,6 +239,29 @@ class GradeManager:
             if self.students[name] and self.average(name) < threshold
         ]
 
+    def students_between(self, low, high):
+        """Return names averaging between ``low`` and ``high`` inclusive.
+
+        Useful for borderline shortlists, such as students close to
+        passing who need a small push. Students with no marks yet
+        are excluded, and names keep the order students were
+        added in.
+        """
+        for bound in (low, high):
+            if not isinstance(bound, (int, float)) or isinstance(bound, bool):
+                raise TypeError("Bounds must be numbers.")
+            if not math.isfinite(bound):
+                raise ValueError("Bounds must be finite numbers.")
+            if bound < 0 or bound > 100:
+                raise ValueError("Bounds must be between 0 and 100.")
+        if low > high:
+            raise ValueError("Low bound must not exceed high bound.")
+        return [
+            name
+            for name in self.students
+            if self.students[name] and low <= self.average(name) <= high
+        ]
+
 
 def main():
     gm = GradeManager()
