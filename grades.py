@@ -263,6 +263,25 @@ class GradeManager:
         ]
 
 
+    def students_with_grade(self, grade):
+        """Return names of students whose letter grade is ``grade``.
+
+        Useful for grouping the class by outcome (for example,
+        everyone on an A for certificates, or everyone on an F
+        for extra help) instead of only counting them with
+        grade_distribution(). The grade must be one of
+        "A", "B", "C", "D", "F" or "N/A" (no marks yet);
+        matching ignores surrounding whitespace and case.
+        Names keep the order students were added in.
+        """
+        if not isinstance(grade, str):
+            raise TypeError("Grade must be a string.")
+        wanted = grade.strip().upper()
+        if wanted not in ("A", "B", "C", "D", "F", "N/A"):
+            raise ValueError("Grade must be one of 'A', 'B', 'C', 'D', 'F' or 'N/A'.")
+        return [name for name in self.students if self.grade(name) == wanted]
+
+
 def main():
     gm = GradeManager()
     gm.add_student("Sara")
