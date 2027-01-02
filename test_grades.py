@@ -368,5 +368,27 @@ class TestGradeManager(unittest.TestCase):
             self.gm.students_between(-1, 50)
 
 
+    def test_students_with_grade_groups_by_letter_grade(self):
+        self.gm.add_marks("Sara", 95)
+        self.gm.add_marks("Ali", 55)
+        self.gm.add_student("Zara")
+        self.gm.add_marks("Zara", 92)
+        self.gm.add_student("Noor")
+        self.assertEqual(self.gm.students_with_grade("A"), ["Sara", "Zara"])
+        self.assertEqual(self.gm.students_with_grade(" f "), ["Ali"])
+        self.assertEqual(self.gm.students_with_grade("N/A"), ["Noor"])
+        self.assertEqual(self.gm.students_with_grade("C"), [])
+
+    def test_students_with_grade_rejects_bad_grade(self):
+        with self.assertRaises(TypeError):
+            self.gm.students_with_grade(90)
+        with self.assertRaises(TypeError):
+            self.gm.students_with_grade(None)
+        with self.assertRaises(ValueError):
+            self.gm.students_with_grade("E")
+        with self.assertRaises(ValueError):
+            self.gm.students_with_grade("")
+
+
 if __name__ == "__main__":
     unittest.main()
